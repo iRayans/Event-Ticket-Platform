@@ -28,8 +28,19 @@ public class User {
     @Column(name = "email", nullable = false)
     private String email;
 
+    @CreatedDate
+    @Column(name = "created_at", updatable = false, nullable = false)
+    private LocalDateTime createdAt;
+
+    @LastModifiedDate
+    @Column(name = "updated_at", nullable = false)
+    private LocalDateTime updatedAt;
+
+    // Relationships
+
     @OneToMany(mappedBy = "organizer", cascade = CascadeType.ALL)
     private List<Event> organizedEvents;
+
 
     @ManyToMany
     @JoinTable(
@@ -41,17 +52,11 @@ public class User {
 
     @ManyToMany
     @JoinTable(
-            name = "user_attanding_events",
+            name = "staff_staffing_events",
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "event_id")
     )
     private List<Event> staffingEvents = new ArrayList<>();
 
-    @CreatedDate
-    @Column(name = "created_at", updatable = false, nullable = false)
-    private LocalDateTime createdAt;
 
-    @LastModifiedDate
-    @Column(name = "updated_at", nullable = false)
-    private LocalDateTime updatedAt;
 }
