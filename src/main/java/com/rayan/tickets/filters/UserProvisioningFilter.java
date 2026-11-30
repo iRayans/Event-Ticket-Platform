@@ -1,6 +1,6 @@
 package com.rayan.tickets.filters;
 
-import com.rayan.tickets.domain.User;
+import com.rayan.tickets.domain.entites.User;
 import com.rayan.tickets.repositories.UserRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
