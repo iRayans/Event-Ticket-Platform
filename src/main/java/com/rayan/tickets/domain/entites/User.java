@@ -1,4 +1,4 @@
-package com.rayan.tickets.domain;
+package com.rayan.tickets.domain.entites;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

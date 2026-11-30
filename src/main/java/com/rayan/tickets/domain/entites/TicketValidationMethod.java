@@ -1,4 +1,4 @@
-package com.rayan.tickets.domain;
+package com.rayan.tickets.domain.entites;
 
 public enum TicketValidationMethod {
     QR_SCAN, MANUAL

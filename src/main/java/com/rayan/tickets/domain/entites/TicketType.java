@@ -1,4 +1,4 @@
-package com.rayan.tickets.domain;
+package com.rayan.tickets.domain.entites;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -28,18 +28,16 @@ public class TicketType {
     @Column(name = "name", nullable = false)
     private String name;
 
+    @Column(name = "description")
+    private String description;
+
+
     @Column(name = "total_available", nullable = false)
     private int totalAvailable;
 
     @Column(name = "price")
     private Double price;
 
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        TicketType that = (TicketType) o;
-        return totalAvailable == that.totalAvailable && Objects.equals(id, that.id) && Objects.equals(name, that.name) && Objects.equals(price, that.price) && Objects.equals(createdAt, that.createdAt) && Objects.equals(updatedAt, that.updatedAt);
-    }
 
     @Override
     public int hashCode() {
@@ -61,4 +59,11 @@ public class TicketType {
 
     @OneToMany(mappedBy = "ticketType", cascade = CascadeType.ALL)
     private List<Ticket> tickets = new ArrayList<>();
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        TicketType that = (TicketType) o;
+        return totalAvailable == that.totalAvailable && Objects.equals(id, that.id) && Objects.equals(name, that.name) && Objects.equals(description, that.description) && Objects.equals(price, that.price) && Objects.equals(createdAt, that.createdAt) && Objects.equals(updatedAt, that.updatedAt);
+    }
 }
