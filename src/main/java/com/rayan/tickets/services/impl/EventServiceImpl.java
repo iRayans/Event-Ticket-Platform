@@ -26,16 +26,19 @@ public class EventServiceImpl implements EventService {
         User organizer = userRepository.findById(organizerId)
                 .orElseThrow(() -> new UserNotFoundException(String.format("User with id %s not found", organizerId)));
 
+        Event eventToCrate = new Event();
+
         List<TicketType> ticketTypesToCreate = event.getTicketTypes().stream().map(ticketType -> {
             TicketType ticketTypeToCreate = new TicketType();
             ticketTypeToCreate.setName(ticketType.getName());
             ticketTypeToCreate.setDescription(ticketType.getDescription());
             ticketTypeToCreate.setPrice(ticketType.getPrice());
             ticketTypeToCreate.setTotalAvailable(ticketType.getTotalAvailable());
+            ticketTypeToCreate.setEvent(eventToCrate);
             return ticketTypeToCreate;
         }).toList();
 
-        Event eventToCrate = new Event();
+       
         eventToCrate.setName(event.getName());
         eventToCrate.setStart(event.getStart());
         eventToCrate.setEnd(event.getEnd());

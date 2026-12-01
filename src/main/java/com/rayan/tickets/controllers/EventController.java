@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.UUID;
 
 @RestController
-@RequestMapping(path = "api/v1/event")
+@RequestMapping(path = "api/v1/events")
 @RequiredArgsConstructor
 public class EventController {
 

@@ -14,9 +14,12 @@ public class CreateTicketTypeRequestDto {
 
     @NotBlank(message = "Ticket type name is required")
     private String name;
+
     private String description;
+
     @NotNull(message = "Price is required")
     @PositiveOrZero(message = "Price must be zero or greater")
     private Double price;
+    
     private int totalAvailable;
 }
