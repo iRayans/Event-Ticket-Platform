@@ -7,6 +7,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -18,6 +19,7 @@ import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class UserProvisioningFilter extends OncePerRequestFilter {
 
     private final UserRepository userRepository;
@@ -35,6 +37,7 @@ public class UserProvisioningFilter extends OncePerRequestFilter {
             UUID keycloakId = UUID.fromString(jwt.getSubject());
 
             if (!userRepository.existsById(keycloakId)) {
+                log.info(String.format("Creating a new user %s", jwt.getClaim("preferred_username ")));
                 User user = new User();
                 user.setId(keycloakId);
                 user.setName(jwt.getClaimAsString("preferred_username"));
