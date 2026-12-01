@@ -62,7 +62,7 @@ public class User {
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "event_id")
     )
-    private List<User> attendingEvents = new ArrayList<>();
+    private List<Event> attendingEvents = new ArrayList<>();
 
     @ManyToMany
     @JoinTable(
