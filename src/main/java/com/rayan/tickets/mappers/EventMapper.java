@@ -2,10 +2,9 @@ package com.rayan.tickets.mappers;
 
 import com.rayan.tickets.domain.CreateEventRequest;
 import com.rayan.tickets.domain.CreateTicketTypeRequest;
-import com.rayan.tickets.domain.dtos.CreateEventRequestDto;
-import com.rayan.tickets.domain.dtos.CreateEventResponseDto;
-import com.rayan.tickets.domain.dtos.CreateTicketTypeRequestDto;
+import com.rayan.tickets.domain.dtos.*;
 import com.rayan.tickets.domain.entites.Event;
+import com.rayan.tickets.domain.entites.TicketType;
 import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
 
@@ -17,4 +16,9 @@ public interface EventMapper {
     CreateEventRequest fromDto(CreateEventRequestDto dto);
 
     CreateEventResponseDto toDto(Event event);
+
+    ListEventTicketTypeResponseDto toDto(TicketType ticketType);
+
+    ListEventResponseDto toListEventResponseDto(Event event);
+
 }

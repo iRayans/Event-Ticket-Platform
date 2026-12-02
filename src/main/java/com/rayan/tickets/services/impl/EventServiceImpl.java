@@ -9,6 +9,8 @@ import com.rayan.tickets.repositories.EventRepository;
 import com.rayan.tickets.repositories.UserRepository;
 import com.rayan.tickets.services.EventService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -38,7 +40,7 @@ public class EventServiceImpl implements EventService {
             return ticketTypeToCreate;
         }).toList();
 
-       
+
         eventToCrate.setName(event.getName());
         eventToCrate.setStart(event.getStart());
         eventToCrate.setEnd(event.getEnd());
@@ -51,5 +53,11 @@ public class EventServiceImpl implements EventService {
 
         return eventRepository.save(eventToCrate);
 
+    }
+
+    @Override
+    public Page<Event> listEvetsForOrganizer(UUID organizerId, Pageable pageable) {
+        Page<Event> findByOrganizerId = eventRepository.findByOrganizerId(organizerId, pageable);
+        return eventRepository.findByOrganizerId(organizerId, pageable);
     }
 }
