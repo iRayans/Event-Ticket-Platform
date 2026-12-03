@@ -1,9 +1,8 @@
 package com.rayan.tickets.controllers;
 
 import com.rayan.tickets.domain.CreateEventRequest;
-import com.rayan.tickets.domain.dtos.CreateEventRequestDto;
-import com.rayan.tickets.domain.dtos.CreateEventResponseDto;
-import com.rayan.tickets.domain.dtos.ListEventResponseDto;
+import com.rayan.tickets.domain.UpdateEventRequest;
+import com.rayan.tickets.domain.dtos.*;
 import com.rayan.tickets.domain.entites.Event;
 import com.rayan.tickets.mappers.EventMapper;
 import com.rayan.tickets.services.EventService;
@@ -39,6 +38,19 @@ public class EventController {
         return new ResponseEntity<>(createEventResponseDto, HttpStatus.CREATED);
     }
 
+    @PutMapping("/{eventId}")
+    public ResponseEntity<UpdateEventResponseDto> updateEvent(@AuthenticationPrincipal Jwt jwt,
+                                                              @PathVariable UUID eventId,
+                                                              @Valid @RequestBody UpdateEventRequestDto eventRequest) {
+        UpdateEventRequest updateEventRequest = eventMapper.fromDto(eventRequest);
+        UUID userId = UUID.fromString(jwt.getSubject());
+
+        Event event = eventService.updateEventForOrganizer(userId, eventId, updateEventRequest);
+        UpdateEventResponseDto updateEventResponseDto = eventMapper.toUpdateEventResponseDto(event);
+
+        return ResponseEntity.ok(updateEventResponseDto);
+    }
+
     @GetMapping
     public ResponseEntity<Page<ListEventResponseDto>> listEvents(@AuthenticationPrincipal Jwt jwt, Pageable pageable) {
 
@@ -47,4 +59,15 @@ public class EventController {
         Page<Event> events = eventService.listEvetsForOrganizer(userId, pageable);
         return ResponseEntity.ok(events.map(eventMapper::toListEventResponseDto));
     }
+
+    @GetMapping("/{eventId}")
+    public ResponseEntity<GetEventDetailsResponseDto> getOrganizerEventDetails(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID eventId) {
+
+        UUID userId = UUID.fromString(jwt.getSubject());
+        return eventService.getEventForOrganizer(userId, eventId)
+                .map(eventMapper::toGetEventDetailsResponseDto)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
 }
