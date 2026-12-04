@@ -21,4 +21,6 @@ public interface EventService {
     void deleteEventForOrganizer(UUID organizerId, UUID id);
 
     Page<Event> listPublishedEventsForOrganizer(Pageable pageable);
+
+    Page<Event> searchPublishedEventsForOrganizer(String query, Pageable pageable);
 }

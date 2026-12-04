@@ -150,4 +150,9 @@ public class EventServiceImpl implements EventService {
     public Page<Event> listPublishedEventsForOrganizer(Pageable pageable) {
         return eventRepository.findByStatus(EventStatusEnum.PUBLISHED, pageable);
     }
+
+    @Override
+    public Page<Event> searchPublishedEventsForOrganizer(String query, Pageable pageable) {
+        return eventRepository.searchEvents(query, pageable);
+    }
 }
