@@ -4,6 +4,7 @@ import com.rayan.tickets.domain.CreateEventRequest;
 import com.rayan.tickets.domain.UpdateEventRequest;
 import com.rayan.tickets.domain.UpdateTicketTypeRequest;
 import com.rayan.tickets.domain.entites.Event;
+import com.rayan.tickets.domain.entites.EventStatusEnum;
 import com.rayan.tickets.domain.entites.TicketType;
 import com.rayan.tickets.domain.entites.User;
 import com.rayan.tickets.excpetions.EventNotFoundException;
@@ -137,5 +138,16 @@ public class EventServiceImpl implements EventService {
         }
 
         return eventRepository.save(existingEvent);
+    }
+
+    @Override
+    @Transactional
+    public void deleteEventForOrganizer(UUID organizerId, UUID id) {
+        getEventForOrganizer(organizerId, id).ifPresent(eventRepository::delete);
+    }
+
+    @Override
+    public Page<Event> listPublishedEventsForOrganizer(Pageable pageable) {
+        return eventRepository.findByStatus(EventStatusEnum.PUBLISHED, pageable);
     }
 }

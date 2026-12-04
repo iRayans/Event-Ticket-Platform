@@ -1,9 +1,11 @@
 package com.rayan.tickets.repositories;
 
 import com.rayan.tickets.domain.entites.Event;
+import com.rayan.tickets.domain.entites.EventStatusEnum;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
@@ -15,4 +17,8 @@ public interface EventRepository extends JpaRepository<Event, Long> {
     Page<Event> findByOrganizerId(UUID organizerId, Pageable pageable);
 
     Optional<Event> findByIdAndOrganizerId(UUID id, UUID organizerId);
+
+    @Query
+    Page<Event> findByStatus(EventStatusEnum status, Pageable pageable);
+
 }
