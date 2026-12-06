@@ -37,7 +37,7 @@ public class UserProvisioningFilter extends OncePerRequestFilter {
             UUID keycloakId = UUID.fromString(jwt.getSubject());
 
             if (!userRepository.existsById(keycloakId)) {
-                log.info(String.format("Creating a new user %s", jwt.getClaim("preferred_username ")));
+                log.info(String.format("Creating a new user {}", jwt.getClaim("preferred_username")));
                 User user = new User();
                 user.setId(keycloakId);
                 user.setName(jwt.getClaimAsString("preferred_username"));

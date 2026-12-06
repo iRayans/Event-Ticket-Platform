@@ -23,4 +23,6 @@ public interface EventService {
     Page<Event> listPublishedEventsForOrganizer(Pageable pageable);
 
     Page<Event> searchPublishedEventsForOrganizer(String query, Pageable pageable);
+
+    Optional<Event> getPublishedEvent(UUID id);
 }

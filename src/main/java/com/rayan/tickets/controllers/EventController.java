@@ -18,6 +18,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
+import static com.rayan.tickets.utill.JwtUtil.parseUserId;
+
 @RestController
 @RequestMapping(path = "/api/v1/events")
 @RequiredArgsConstructor
@@ -30,9 +32,8 @@ public class EventController {
     public ResponseEntity<CreateEventResponseDto> createEvent(@AuthenticationPrincipal Jwt jwt,
                                                               @Valid @RequestBody CreateEventRequestDto eventRequest) {
         CreateEventRequest createEventRequest = eventMapper.fromDto(eventRequest);
-        UUID userId = UUID.fromString(jwt.getSubject());
 
-        Event event = eventService.createEvent(userId, createEventRequest);
+        Event event = eventService.createEvent(parseUserId(jwt), createEventRequest);
         CreateEventResponseDto createEventResponseDto = eventMapper.toDto(event);
 
         return new ResponseEntity<>(createEventResponseDto, HttpStatus.CREATED);
@@ -43,9 +44,8 @@ public class EventController {
                                                               @PathVariable UUID eventId,
                                                               @Valid @RequestBody UpdateEventRequestDto eventRequest) {
         UpdateEventRequest updateEventRequest = eventMapper.fromDto(eventRequest);
-        UUID userId = UUID.fromString(jwt.getSubject());
 
-        Event event = eventService.updateEventForOrganizer(userId, eventId, updateEventRequest);
+        Event event = eventService.updateEventForOrganizer(parseUserId(jwt), eventId, updateEventRequest);
         UpdateEventResponseDto updateEventResponseDto = eventMapper.toUpdateEventResponseDto(event);
 
         return ResponseEntity.ok(updateEventResponseDto);
@@ -54,17 +54,14 @@ public class EventController {
     @GetMapping
     public ResponseEntity<Page<ListEventResponseDto>> listEvents(@AuthenticationPrincipal Jwt jwt, Pageable pageable) {
 
-        UUID userId = UUID.fromString(jwt.getSubject());
-
-        Page<Event> events = eventService.listEvetsForOrganizer(userId, pageable);
+        Page<Event> events = eventService.listEvetsForOrganizer(parseUserId(jwt), pageable);
         return ResponseEntity.ok(events.map(eventMapper::toListEventResponseDto));
     }
 
     @GetMapping("/{eventId}")
     public ResponseEntity<GetEventDetailsResponseDto> getOrganizerEventDetails(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID eventId) {
 
-        UUID userId = UUID.fromString(jwt.getSubject());
-        return eventService.getEventForOrganizer(userId, eventId)
+        return eventService.getEventForOrganizer(parseUserId(jwt), eventId)
                 .map(eventMapper::toGetEventDetailsResponseDto)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -73,8 +70,7 @@ public class EventController {
 
     @DeleteMapping("/{eventId}")
     public ResponseEntity<Void> deleteEvent(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID eventId) {
-        UUID userId = UUID.fromString(jwt.getSubject());
-        eventService.deleteEventForOrganizer(userId, eventId);
+        eventService.deleteEventForOrganizer(parseUserId(jwt), eventId);
         return ResponseEntity.noContent().build();
     }
 }

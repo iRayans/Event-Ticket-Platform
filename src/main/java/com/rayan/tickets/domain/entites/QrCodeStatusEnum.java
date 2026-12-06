@@ -1,5 +1,5 @@
 package com.rayan.tickets.domain.entites;
 
-public enum QrCodeStausEnum {
+public enum QrCodeStatusEnum {
     ACTIVE, EXPIRED
 }

@@ -19,6 +19,8 @@ public interface EventRepository extends JpaRepository<Event, Long> {
 
     Optional<Event> findByIdAndOrganizerId(UUID id, UUID organizerId);
 
+    Optional<Event> findByIdAndStatus(UUID id, EventStatusEnum status);
+
 
     Page<Event> findByStatus(EventStatusEnum status, Pageable pageable);
 
